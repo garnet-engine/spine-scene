@@ -5,13 +5,18 @@ license: Spine-Runtimes
 description: Persistent scene sockets for garnet-spine snapshots
 dependencies:
   garnet-spine:
-    path: ../spine
+    github: garnet-engine/spine
+    branch: main
   garnet-scene:
-    path: ../scene
+    github: garnet-engine/scene
+    branch: main
 development_dependencies:
   garnet-vector:
-    path: ../vector
+    github: garnet-engine/vector
+    branch: main
   garnet-renderer-gl:
-    path: ../renderer-gl
+    github: garnet-engine/renderer-gl
+    branch: main
   garnet-platform-glfw:
-    path: ../platform-glfw
+    github: garnet-engine/platform-glfw
+    branch: main
