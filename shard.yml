@@ -1,0 +1,17 @@
+name: garnet-spine-scene
+version: 0.1.0
+crystal: ">= 1.19.1"
+license: Spine-Runtimes
+description: Persistent scene sockets for garnet-spine snapshots
+dependencies:
+  garnet-spine:
+    path: ../spine
+  garnet-scene:
+    path: ../scene
+development_dependencies:
+  garnet-vector:
+    path: ../vector
+  garnet-renderer-gl:
+    path: ../renderer-gl
+  garnet-platform-glfw:
+    path: ../platform-glfw
