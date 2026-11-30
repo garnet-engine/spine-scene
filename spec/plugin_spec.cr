@@ -2,7 +2,7 @@ require "spec"
 require "../src/garnet-spine-scene"
 
 private def plugin_asset
-  fixtures = "#{__DIR__}/../../spine/spec/fixtures"
+  fixtures = ["#{__DIR__}/../lib/garnet-spine/spec/fixtures", "#{__DIR__}/../../spine/spec/fixtures"].find { |path| Dir.exists?(path) } || "#{__DIR__}/../../spine/spec/fixtures"
   Garnet::Spine::Asset.new(File.read("#{fixtures}/rig.json"), File.read("#{fixtures}/rig.atlas")) do |_page|
     Garnet::Graphics::Texture.new(Garnet::Graphics::Image.new(8, 8, Bytes.new(256, 255_u8)))
   end
@@ -68,7 +68,7 @@ describe Garnet::Spine::Scene::Plugin do
   end
 
   it "mounts declarative Rig components via AssetCache and responds to PlayAnimation events" do
-    fixtures = "#{__DIR__}/../../spine/spec/fixtures"
+    fixtures = ["#{__DIR__}/../lib/garnet-spine/spec/fixtures", "#{__DIR__}/../../spine/spec/fixtures"].find { |path| Dir.exists?(path) } || "#{__DIR__}/../../spine/spec/fixtures"
     loader = ->(_path : String) : Garnet::Graphics::Texture do
       Garnet::Graphics::Texture.new(Garnet::Graphics::Image.new(8, 8, Bytes.new(256, 255_u8)))
     end

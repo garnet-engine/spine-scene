@@ -41,7 +41,7 @@ it "positions persistent socket children using full affine bone and slot frames"
 end
 
 it "publishes copied Spine events and poses on the chosen simulation tick" do
-  fixtures = "#{__DIR__}/../../spine/spec/fixtures"
+  fixtures = ["#{__DIR__}/../lib/garnet-spine/spec/fixtures", "#{__DIR__}/../../spine/spec/fixtures"].find { |path| Dir.exists?(path) } || "#{__DIR__}/../../spine/spec/fixtures"
   asset = Garnet::Spine::Asset.new(File.read("#{fixtures}/rig.json"), File.read("#{fixtures}/rig.atlas")) do |_page|
     GG::Texture.new(GG::Image.new(8, 8, Bytes.new(256, 255_u8)))
   end
